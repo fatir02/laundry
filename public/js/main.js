@@ -56,6 +56,7 @@ function openNewOrderModal() {
   if (modal) {
     modal.classList.remove('hidden');
     calculateTotal();
+    updatePaymentMethodInfo();
     setTimeout(() => {
       const input = document.getElementById('customer_name');
       if (input && !input.disabled) input.focus();
@@ -100,6 +101,20 @@ function selectCustomerTab(type) {
     if (phoneInput) phoneInput.required = false;
     if (existSelect) existSelect.required = true;
   }
+}
+
+// Info metode pembayaran pada modal pesanan baru
+function updatePaymentMethodInfo() {
+  const selected = document.querySelector('input[name="payment_method"]:checked');
+  const info = document.getElementById('payment-method-info');
+  if (!selected || !info) return;
+
+  const descriptions = {
+    'Tunai': 'Bayar langsung di kasir outlet Kartika Laundry.',
+    'QRIS': 'Scan QRIS untuk pembayaran non-tunai di kasir.'
+  };
+
+  info.textContent = descriptions[selected.value] || 'Pembayaran di outlet.';
 }
 
 // Dynamic Price Calculation
@@ -149,4 +164,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial calculation if modal elements exist
   calculateTotal();
+  updatePaymentMethodInfo();
+
+  // Validasi total item (pcs) wajib diisi minimal 1
+  const newOrderForm = document.getElementById('newOrderForm');
+  if (newOrderForm) {
+    newOrderForm.addEventListener('submit', (e) => {
+      const pieceInput = document.getElementById('piece_count');
+      if (!pieceInput || parseInt(pieceInput.value, 10) < 1) {
+        e.preventDefault();
+        showToast('Total item (pcs) wajib diisi minimal 1.', 'fa-shirt', true);
+        if (pieceInput) pieceInput.focus();
+      }
+    });
+  }
 });

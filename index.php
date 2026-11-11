@@ -1,47 +1,129 @@
 <?php
 /**
- * KARTIKA LAUNDRY - Web App Gateway
- * Proxy / Bridge to Node.js backend
+ * KARTIKA LAUNDRY - Main Entry Point & Router
+ * PHP + MySQL Version
  */
 
-// If request is made via Laragon Apache, proxy or redirect to Node.js port 3000
-$target = 'http://127.0.0.1:3000' . $_SERVER['REQUEST_URI'];
+require_once __DIR__ . '/config/database.php';
 
-// Check if Node.js server is running
-$socket = @fsockopen('127.0.0.1', 3000, $errno, $errstr, 0.5);
-if (!$socket) {
-    ?>
-    <!DOCTYPE html>
-    <html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Menjalankan Server - KARTIKA LAUNDRY</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    </head>
-    <body class="bg-slate-100 font-sans flex items-center justify-center min-h-screen p-4 text-slate-800">
-        <div class="bg-white max-w-md w-full p-8 rounded-2xl shadow-xl text-center space-y-4 border border-slate-200">
-            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto text-2xl font-bold">
-                🧺
-            </div>
-            <h1 class="text-xl font-bold text-slate-900">KARTIKA LAUNDRY</h1>
-            <p class="text-sm text-slate-500">
-                Server aplikasi belum dijalankan. Buka terminal di folder ini dan ketik:
-            </p>
-            <div class="bg-slate-900 text-emerald-400 font-mono text-sm p-3 rounded-xl text-left select-all">
-                cd C:\laragon\www\kartika-laundry<br>
-                npm start
-            </div>
-            <p class="text-xs text-slate-400">Atau double klik file <strong>jalankan-server.bat</strong> di folder proyek.</p>
-        </div>
-    </body>
-    </html>
-    <?php
+// Ambil path URI saat ini
+$requestUri = $_SERVER['REQUEST_URI'] ?? '/';
+$parsedPath = parse_url($requestUri, PHP_URL_PATH);
+
+// Hitung subfolder base jika dijalankan di Apache subdirektori (misal: /sprint-laundry/ atau /kartika-laundry/)
+if (php_sapi_name() !== 'cli-server') {
+    $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+    if ($scriptDir !== '/' && $scriptDir !== '.' && $scriptDir !== '') {
+        if (strpos($parsedPath, $scriptDir) === 0) {
+            $parsedPath = substr($parsedPath, strlen($scriptDir));
+        }
+    }
+}
+
+$route = trim($parsedPath, '/');
+
+// Dukungan file statis jika menggunakan server bawaan php -S
+if (php_sapi_name() === 'cli-server') {
+    $filePath = __DIR__ . '/' . $route;
+    if ($route !== '' && file_exists($filePath) && !is_dir($filePath)) {
+        return false; // Biarkan built-in server menangani asset statis langsung
+    }
+}
+
+// 1. Rute Beranda
+if ($route === '' || $route === 'index.php') {
+    header('Location: ' . url('track'));
     exit;
 }
-fclose($socket);
 
-// If Node.js is active, redirect to localhost:3000 or proxy
-header("Location: http://localhost:3000" . $_SERVER['REQUEST_URI']);
+// 2. Rute Publik: Lacak Status Cucian
+if ($route === 'track' || $route === 'track.php') {
+    require __DIR__ . '/track.php';
+    exit;
+}
+
+if (preg_match('#^track/([^/]+)$#', $route, $matches)) {
+    $invoice_code = urldecode($matches[1]);
+    require __DIR__ . '/track.php';
+    exit;
+}
+
+// 3. Rute Admin: Dashboard, Login & Logout
+if ($route === 'admin' || $route === 'admin/') {
+    header('Location: ' . url('admin/orders'));
+    exit;
+}
+
+if ($route === 'admin/login' || $route === 'login' || $route === 'admin/login.php') {
+    require __DIR__ . '/admin/login.php';
+    exit;
+}
+
+if ($route === 'admin/logout' || $route === 'logout' || $route === 'admin/logout.php') {
+    require __DIR__ . '/admin/logout.php';
+    exit;
+}
+
+// 4. Rute Admin: Orders (GET & POST)
+if ($route === 'admin/orders' || $route === 'orders' || $route === 'admin/orders.php') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $_GET['action'] = 'create';
+        require __DIR__ . '/admin/order_action.php';
+    } else {
+        require __DIR__ . '/admin/orders.php';
+    }
+    exit;
+}
+
+if (preg_match('#^(?:admin/)?orders/([0-9]+)/next-status$#', $route, $matches)) {
+    $_GET['action'] = 'next-status';
+    $_GET['id'] = $matches[1];
+    require __DIR__ . '/admin/order_action.php';
+    exit;
+}
+
+if (preg_match('#^(?:admin/)?orders/([0-9]+)/toggle-payment$#', $route, $matches)) {
+    $_GET['action'] = 'toggle-payment';
+    $_GET['id'] = $matches[1];
+    require __DIR__ . '/admin/order_action.php';
+    exit;
+}
+
+if (preg_match('#^(?:admin/)?orders/([0-9]+)/delete$#', $route, $matches)) {
+    $_GET['action'] = 'delete';
+    $_GET['id'] = $matches[1];
+    require __DIR__ . '/admin/order_action.php';
+    exit;
+}
+
+// 5. Rute Admin: Manajemen Transaksi (tabel transactions)
+if ($route === 'admin/transactions' || $route === 'transactions' || $route === 'admin/transactions.php') {
+    require __DIR__ . '/admin/transactions.php';
+    exit;
+}
+
+// 6. Rute Admin: Laporan & Export CSV
+if ($route === 'admin/reports' || $route === 'reports' || $route === 'admin/reports.php') {
+    require __DIR__ . '/admin/reports.php';
+    exit;
+}
+
+if ($route === 'admin/reports/export-csv' || $route === 'reports/export-csv' || $route === 'export-csv' || $route === 'admin/export_csv.php') {
+    require __DIR__ . '/admin/export_csv.php';
+    exit;
+}
+
+if ($route === 'admin/order_action.php') {
+    require __DIR__ . '/admin/order_action.php';
+    exit;
+}
+
+// Fallback jika file fisik ada
+if (file_exists(__DIR__ . '/' . $route) && !is_dir(__DIR__ . '/' . $route)) {
+    require __DIR__ . '/' . $route;
+    exit;
+}
+
+// Rute tidak ditemukan -> Redirect ke halaman lacak
+header('Location: ' . url('track'));
 exit;

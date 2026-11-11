@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Kartika Laundry</title>
+  <desc id="desc">Ikon emas Kartika Laundry latar putih.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="35%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#b45309" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <!-- Background Putih Bersih dengan Border Lembut -->
+  <rect width="160" height="160" rx="36" fill="#ffffff"/>
+  <rect x="2" y="2" width="156" height="156" rx="34" fill="none" stroke="#fef08a" stroke-width="2.5"/>
+
+  <g filter="url(#softShadow)">
+    <!-- Crown -->
+    <path d="M30 57l6-17 11 11 10-19 10 19 11-11 6 17c-8 3-17 5-27 5s-19-2-27-5z" fill="url(#gold)"/>
+    <path d="M35 62h42c0 5-2 9-5 11H40c-3-2-5-6-5-11z" fill="url(#gold)"/>
+    <circle cx="56" cy="68" r="2" fill="#b45309"/>
+
+    <!-- Letter K -->
+    <text x="27" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-style="italic" font-weight="700" fill="url(#gold)" stroke="#b45309" stroke-width="0.8">K</text>
+
+    <!-- Hanger -->
+    <g fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M91 51c0-6 4-10 9-10s9 4 9 8c0 4-3 6-7 8"/>
+      <path d="M102 57l-28 16c-5 2-4 7 2 7h56c6 0 7-5 2-7l-28-16"/>
+    </g>
+
+    <!-- Sparkle -->
+    <path d="M142 27l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#f59e0b" opacity=".9"/>
+  </g>
+</svg>

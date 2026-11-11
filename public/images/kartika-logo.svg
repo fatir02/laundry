@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Kartika Laundry</title>
+  <desc id="desc">Logo Kartika Laundry latar putih dengan mahkota emas dan gantungan baju.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="30%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#b45309" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Latar Putih Bersih dengan Border Halus -->
+  <rect width="512" height="512" rx="76" fill="#ffffff"/>
+  <rect x="6" y="6" width="500" height="500" rx="70" fill="none" stroke="#fef08a" stroke-width="3"/>
+
+  <g filter="url(#softShadow)">
+    <!-- Mahkota Emas -->
+    <path d="M117 169l16-42 27 27 25-48 26 48 27-27 15 42c-20 8-41 12-68 12s-48-4-68-12z" fill="url(#gold)"/>
+    <path d="M128 181h102c0 12-4 21-12 27h-78c-8-6-12-15-12-27z" fill="url(#gold)"/>
+    <circle cx="179" cy="196" r="4.5" fill="#b45309"/>
+    <circle cx="150" cy="199" r="3" fill="#b45309"/>
+    <circle cx="208" cy="199" r="3" fill="#b45309"/>
+    <path d="M179 78l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f59e0b" opacity=".95"/>
+
+    <!-- Huruf K -->
+    <text x="132" y="388" font-family="Georgia, 'Times New Roman', serif" font-size="246" font-style="italic" font-weight="700" fill="url(#gold)" stroke="#b45309" stroke-width="1.2">K</text>
+    <!-- K flourish -->
+    <path d="M105 324c35-8 60-1 80 20 12 12 18 24 31 31-26-4-46-18-61-37-12-15-25-18-50-14z" fill="#fbbf24" opacity=".9"/>
+    <path d="M111 354c28-1 46 8 60 24-22-4-39-12-60-24z" fill="#f59e0b" opacity=".75"/>
+
+    <!-- Gantungan Baju Emas -->
+    <g fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M322 190c0-18 12-30 28-30s27 11 27 25c0 12-8 19-20 24"/>
+      <path d="M357 209l-89 50c-13 7-10 22 5 22h186c15 0 18-15 5-22l-89-50"/>
+      <path d="M268 281h186" stroke-width="4" stroke="#d97706" opacity=".7"/>
+    </g>
+
+    <!-- Teks ARTIKA (Gelap Elegan, Menyesuaikan Background Putih) -->
+    <text x="267" y="383" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" letter-spacing="1" fill="#0f172a">ARTIKA</text>
+    <!-- Teks LAUNDRY (Emas Amber) -->
+    <text x="269" y="432" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="11" fill="#b45309">LAUNDRY</text>
+
+    <!-- Sparkles -->
+    <path d="M449 121l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#f59e0b" opacity=".9"/>
+    <path d="M88 259l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f59e0b" opacity=".8"/>
+  </g>
+</svg>
