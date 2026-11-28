@@ -121,70 +121,70 @@ require_once __DIR__ . '/../partials/header.php';
   </div>
 
   <!-- Summary Stats Cards -->
-  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+  <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
     <!-- Total Orders -->
-    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-      <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0">
+    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0">
         <i class="fa-solid fa-layer-group"></i>
       </div>
       <div>
-        <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Total Pesanan</p>
+        <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-normal whitespace-nowrap">Total Pesanan</p>
         <p class="text-xl sm:text-2xl font-black text-slate-800"><?= $statsTotal ?></p>
       </div>
     </div>
 
     <!-- Express / Kilat Orders -->
-    <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-4 sm:p-5 rounded-2xl border border-amber-200/80 shadow-sm flex items-center gap-4">
-      <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm shadow-amber-500/30">
+    <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-4 sm:p-5 rounded-2xl border border-amber-200/80 shadow-sm flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm shadow-amber-500/30">
         <i class="fa-solid fa-bolt"></i>
       </div>
       <div>
-        <p class="text-[11px] text-amber-700 font-bold uppercase tracking-wider">Paket Express</p>
+        <p class="text-[10px] text-amber-700 font-bold uppercase tracking-normal whitespace-nowrap">Paket Express</p>
         <p class="text-xl sm:text-2xl font-black text-amber-700"><?= $statsExpress ?></p>
       </div>
     </div>
 
     <!-- Processing -->
-    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-      <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">
+    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">
         <i class="fa-solid fa-arrows-rotate fa-spin text-base"></i>
       </div>
       <div>
-        <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Sedang Dicuci</p>
+        <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-normal whitespace-nowrap">Sedang Dicuci</p>
         <p class="text-xl sm:text-2xl font-black text-amber-600"><?= $statsProcessing ?></p>
       </div>
     </div>
 
     <!-- Ready for Pickup/Delivery -->
-    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-      <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
         <i class="fa-solid fa-bag-shopping text-base"></i>
       </div>
       <div>
-        <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Siap Diambil</p>
+        <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-normal whitespace-nowrap">Siap Diambil</p>
         <p class="text-xl sm:text-2xl font-black text-emerald-600"><?= $statsReady ?></p>
       </div>
     </div>
 
     <!-- Paid -->
-    <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-4 sm:p-5 rounded-2xl shadow-sm flex items-center gap-4">
-      <div class="w-11 h-11 rounded-xl bg-white/20 text-white flex items-center justify-center text-lg shrink-0">
+    <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-4 sm:p-5 rounded-2xl shadow-sm flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center text-lg shrink-0">
         <i class="fa-solid fa-circle-check text-base"></i>
       </div>
       <div>
-        <p class="text-[11px] text-emerald-50 font-bold uppercase tracking-wider">Sudah Bayar</p>
-        <p class="text-sm sm:text-base font-black"><?= formatRupiah($statsPaid) ?></p>
+        <p class="text-[10px] text-emerald-50 font-bold uppercase tracking-normal whitespace-nowrap">Sudah Bayar</p>
+        <p class="text-sm sm:text-base font-black whitespace-nowrap"><?= formatRupiah($statsPaid) ?></p>
       </div>
     </div>
 
     <!-- Unpaid -->
-    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-rose-200/80 shadow-sm flex items-center gap-4">
-      <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">
+    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-rose-200/80 shadow-sm flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">
         <i class="fa-solid fa-hourglass-half text-base"></i>
       </div>
       <div>
-        <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Belum Bayar</p>
-        <p class="text-sm sm:text-base font-black text-rose-600"><?= formatRupiah($statsUnpaid) ?></p>
+        <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-normal whitespace-nowrap">Belum Bayar</p>
+        <p class="text-sm sm:text-base font-black text-rose-600 whitespace-nowrap"><?= formatRupiah($statsUnpaid) ?></p>
       </div>
     </div>
   </div>
@@ -368,7 +368,7 @@ require_once __DIR__ . '/../partials/header.php';
                 <!-- Quick Laundry Status Progression -->
                 <td class="px-4 py-4 text-center">
                   <div class="flex flex-col items-center gap-1.5">
-                    <span class="px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shadow-sm
+                    <span class="px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap
                       <?php if ($order['laundry_status'] === 'Sedang Diproses'): ?>
                         bg-amber-100 text-amber-800 border border-amber-200
                       <?php elseif ($order['laundry_status'] === 'Siap Diambil' || $order['laundry_status'] === 'Siap Diantar'): ?>
@@ -390,7 +390,7 @@ require_once __DIR__ . '/../partials/header.php';
                     <form action="<?= url('admin/order_action.php?action=next-status&id=' . $order['id']) ?>" method="POST" class="inline">
                       <button 
                         type="submit" 
-                        class="text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded transition-colors"
+                        class="text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded transition-colors whitespace-nowrap"
                         title="Klik untuk ubah ke status berikutnya"
                       >
                         <?php if ($order['laundry_status'] === 'Sedang Diproses'): ?>
@@ -412,14 +412,14 @@ require_once __DIR__ . '/../partials/header.php';
                     $statusMeta = paymentStatusMeta($order['payment_status'] ?? 'Belum Bayar');
                   ?>
                   <div class="flex flex-col items-center gap-1.5">
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 inline-flex items-center gap-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 inline-flex items-center gap-1 whitespace-nowrap">
                       <i class="fa-solid <?= $methodMeta['icon'] ?> text-[10px]"></i>
                       <?= htmlspecialchars($methodMeta['label']) ?>
                     </span>
                     <form action="<?= url('admin/order_action.php?action=toggle-payment&id=' . $order['id']) ?>" method="POST">
                       <button 
                         type="submit" 
-                        class="px-3 py-1 rounded-full text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-sm
+                        class="px-3 py-1 rounded-full text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap
                           <?= $order['payment_status'] === 'Sudah Bayar' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-rose-500 hover:bg-rose-600 text-white' ?>"
                         title="Klik untuk ubah status pembayaran"
                       >
@@ -527,7 +527,7 @@ Terima kasih telah mempercayakan pakaian Anda di *{$outlet['name']}*!"
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold <?= $order['laundry_status'] === 'Sedang Diproses' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' ?>">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap <?= $order['laundry_status'] === 'Sedang Diproses' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' ?>">
                 <?= htmlspecialchars($order['laundry_status']) ?>
               </span>
               <form action="<?= url('admin/order_action.php?action=next-status&id=' . $order['id']) ?>" method="POST">

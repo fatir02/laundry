@@ -332,16 +332,16 @@ require_once __DIR__ . '/../partials/header.php';
                 </td>
                 <td class="px-4 py-3 text-center">
                   <?php $reportMethod = paymentMethodMeta($o['payment_method']); ?>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 inline-flex items-center gap-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 inline-flex items-center gap-1 whitespace-nowrap">
                     <i class="fa-solid <?= $reportMethod['icon'] ?>"></i> <?= htmlspecialchars($reportMethod['short']) ?>
                   </span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold block mt-1
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-block mt-1 whitespace-nowrap
                     <?= $o['payment_status'] === 'Sudah Bayar' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' ?>">
                     <?= htmlspecialchars($o['payment_status']) ?>
                   </span>
                 </td>
                 <td class="px-4 py-3 text-center">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold inline-block whitespace-nowrap
                     <?= $o['laundry_status'] === 'Selesai' ? 'bg-slate-100 text-slate-700' : ($o['laundry_status'] === 'Sedang Diproses' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800') ?>">
                     <?= htmlspecialchars($o['laundry_status']) ?>
                   </span>
