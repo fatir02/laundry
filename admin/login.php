@@ -17,7 +17,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = trim($_POST['password'] ?? '');
 
-    if (strtolower($username) === 'admin' && $password === 'admin123') {
+    $adminUsername = getenv('KARTIKA_ADMIN_USER') ?: '';
+    $adminPassword = getenv('KARTIKA_ADMIN_PASSWORD') ?: '';
+
+    if ($adminUsername !== '' && $adminPassword !== ''
+        && strtolower($username) === strtolower($adminUsername)
+        && hash_equals($adminPassword, $password)) {
         $_SESSION['isAdmin'] = true;
         header('Location: ' . url('admin/orders'));
         exit;

@@ -5,10 +5,15 @@ const db = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const sessionSecret = process.env.SESSION_SECRET || '';
+
+if (sessionSecret.length < 32) {
+  throw new Error('SESSION_SECRET must be set to a random value of at least 32 characters.');
+}
 
 // Session Configuration for Admin Authentication
 app.use(session({
-  secret: 'kartika-laundry-secret-key-2026',
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: false,
   cookie: { maxAge: 24 * 60 * 60 * 1000 } // 1 day
@@ -83,8 +88,8 @@ app.use((req, res, next) => {
   };
   res.locals.bankInfo = {
     bankName: 'Bank Syariah Indonesia (BSI)',
-    accountNumber: '7201510664',
-    accountHolder: 'AHMAD RIZKY FAUZAN'
+    accountNumber: process.env.BANK_ACCOUNT_NUMBER || '',
+    accountHolder: process.env.BANK_ACCOUNT_HOLDER || ''
   };
   res.locals.currentUrl = req.originalUrl || '';
   res.locals.hostUrl = `${req.protocol}://${req.get('host')}`;
@@ -187,7 +192,11 @@ app.get('/admin/login', (req, res) => {
 app.post('/admin/login', (req, res) => {
   const user = (req.body?.username || '').trim();
   const pass = (req.body?.password || '').trim();
-  if (user.toLowerCase() === 'admin' && pass === 'admin123') {
+  const adminUsername = process.env.KARTIKA_ADMIN_USER || '';
+  const adminPassword = process.env.KARTIKA_ADMIN_PASSWORD || '';
+  if (adminUsername && adminPassword
+      && user.toLowerCase() === adminUsername.toLowerCase()
+      && pass === adminPassword) {
     req.session.isAdmin = true;
     return res.redirect('/admin/orders');
   }
@@ -528,7 +537,7 @@ if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
     console.log(`  🔍 Customer Tracking: http://localhost:${PORT}/track`);
     console.log(`  💼 Admin Login:       http://localhost:${PORT}/admin/login`);
     console.log(`  📊 Rekap Penjualan:   http://localhost:${PORT}/admin/reports`);
-    console.log(`  🔐 Default Admin:     admin / admin123`);
+    console.log('  🔐 Admin credentials: configured through environment variables');
     console.log(`====================================================`);
   });
 }

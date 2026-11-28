@@ -40,8 +40,8 @@ $outlet = [
 $bankInfo = [
     'bankName'      => 'Bank Syariah Indonesia (BSI)',
     'bankShort'     => 'BSI',
-    'accountNumber' => '7201510664',
-    'accountHolder' => 'AHMAD RIZKY FAUZAN'
+    'accountNumber' => getenv('BANK_ACCOUNT_NUMBER') ?: '',
+    'accountHolder' => getenv('BANK_ACCOUNT_HOLDER') ?: ''
 ];
 
 // Metode Pembayaran yang Tersedia (Hanya Tunai & QRIS)

@@ -1,3 +1,15 @@
 node_modules/
 .DS_Store
 *.log
+
+# Local database files and data exports may contain customer/order information.
+/laundry.db
+/laundry.db-shm
+/laundry.db-wal
+/laundry_db.sql
+/database/*.sql
+
+# Local secrets and environment configuration.
+.env
+.env.*
+!.env.example

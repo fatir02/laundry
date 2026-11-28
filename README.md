@@ -40,9 +40,15 @@ Aplikasi web manajemen operasional laundry, pencatatan transaksi, rekap penjuala
 - **Lacak Mandiri**: Pelanggan mengecek status cucian langsung lewat website cukup dengan memasukkan nomor invoice/nota.
 
 ### 4. 💼 Dashboard Kasir & POS Admin (`/admin/orders`)
-- **Kredensial Default**: Username `admin` | Password `admin123`
+- **Kredensial Admin**: Atur `KARTIKA_ADMIN_USER` dan `KARTIKA_ADMIN_PASSWORD` sebagai environment variables sebelum login.
 - **1-Klik Status**: Sedang Diproses ➔ Siap Diambil / Diantar ➔ Selesai.
 - **1-Klik Pembayaran**: Belum Lunas ⇋ Lunas.
+
+### Konfigurasi Rahasia
+- Atur `KARTIKA_ADMIN_USER` dan `KARTIKA_ADMIN_PASSWORD` di environment Laragon sebelum login admin.
+- Untuk versi Node.js, atur juga `SESSION_SECRET` dengan nilai acak minimal 32 karakter.
+- `BANK_ACCOUNT_NUMBER` dan `BANK_ACCOUNT_HOLDER` opsional; informasi transfer hanya tampil jika keduanya diatur.
+- Jangan commit database lokal, dump SQL, atau file `.env`; gunakan `.gitignore` yang sudah disediakan.
 
 ---
 
