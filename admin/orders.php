@@ -91,9 +91,9 @@ require_once __DIR__ . '/../partials/header.php';
   <!-- Top Action & Title Bar -->
   <div class="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-slate-200">
     <div>
-      <div class="flex items-center gap-2">
-        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Admin <?= htmlspecialchars($outlet['name']) ?></h1>
-        <span class="px-2.5 py-1 text-xs font-bold bg-blue-100 text-blue-800 rounded-lg">POS & Kasir</span>
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-slate-500">Admin</span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold italic tracking-wide text-slate-900"><?= htmlspecialchars($outlet['name']) ?></h1>
       </div>
       <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Kelola pesanan cucian, pantau paket <strong>Kilat/Express ⚡</strong>, catat berat & jumlah baju, serta kirim WA ke pelanggan.</p>
     </div>
@@ -190,7 +190,7 @@ require_once __DIR__ . '/../partials/header.php';
   </div>
 
   <!-- Search & Filter Controls -->
-  <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+  <div class="bg-slate-100/80 p-4 sm:p-5 rounded-2xl border border-slate-300/80 shadow-sm">
     <form action="<?= url('admin/orders') ?>" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
       
       <!-- Search Input -->
@@ -201,7 +201,7 @@ require_once __DIR__ . '/../partials/header.php';
           name="search" 
           value="<?= htmlspecialchars($search) ?>"
           placeholder="Cari invoice, pelanggan, no. HP..." 
-          class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+          class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
         >
       </div>
 
@@ -210,7 +210,7 @@ require_once __DIR__ . '/../partials/header.php';
         <select 
           name="service_type" 
           onchange="this.form.submit()"
-          class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+          class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
         >
           <option value="all" <?= $serviceType === 'all' ? 'selected' : '' ?>>Semua Layanan</option>
           <option value="express" <?= $serviceType === 'express' ? 'selected' : '' ?>>⚡ Khusus Express</option>
@@ -223,7 +223,7 @@ require_once __DIR__ . '/../partials/header.php';
         <select 
           name="laundry_status" 
           onchange="this.form.submit()"
-          class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+          class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
         >
           <option value="all" <?= $laundryStatus === 'all' ? 'selected' : '' ?>>Semua Status Cucian</option>
           <option value="Sedang Diproses" <?= $laundryStatus === 'Sedang Diproses' ? 'selected' : '' ?>>Sedang Diproses</option>
@@ -238,7 +238,7 @@ require_once __DIR__ . '/../partials/header.php';
         <select 
           name="payment_method" 
           onchange="this.form.submit()"
-          class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+          class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
         >
           <option value="all" <?= $paymentMethod === 'all' ? 'selected' : '' ?>>Semua Metode</option>
           <?php foreach ($paymentMethods as $methodKey => $methodMeta): ?>
@@ -254,7 +254,7 @@ require_once __DIR__ . '/../partials/header.php';
         <select 
           name="payment_status" 
           onchange="this.form.submit()"
-          class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+          class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
         >
           <option value="all" <?= $paymentStatus === 'all' ? 'selected' : '' ?>>Semua Bayar</option>
           <?php foreach ($paymentStatuses as $statusKey => $statusMeta): ?>
@@ -281,10 +281,10 @@ require_once __DIR__ . '/../partials/header.php';
   </div>
 
   <!-- Orders List -->
-  <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+  <div class="bg-white rounded-2xl border border-slate-300/80 shadow-sm overflow-hidden">
     
-    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-      <div class="flex items-center gap-2 font-bold text-slate-800">
+    <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+      <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-bold text-slate-800">
         <i class="fa-solid fa-list-check text-blue-600"></i>
         <span>Daftar Transaksi Pesanan</span>
         <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded-full"><?= count($orders) ?> pesanan</span>
@@ -301,8 +301,8 @@ require_once __DIR__ . '/../partials/header.php';
       
       <!-- Desktop Table View -->
       <div class="hidden md:block overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-50/80 text-slate-500 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200/70">
+        <table class="w-full text-left text-sm md:text-base">
+          <thead class="bg-slate-100 text-slate-600 font-bold uppercase text-xs tracking-wider border-b border-slate-300">
             <tr>
               <th class="px-5 py-3.5">Invoice & Waktu</th>
               <th class="px-4 py-3.5">Pelanggan</th>
@@ -313,10 +313,10 @@ require_once __DIR__ . '/../partials/header.php';
               <th class="px-5 py-3.5 text-right">Aksi & WhatsApp</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 font-normal">
+          <tbody class="divide-y divide-slate-200 font-normal">
             <?php foreach ($orders as $order): ?>
               <?php $isOrderExpress = (!empty($order['is_express']) || !empty($order['service_is_express'])); ?>
-              <tr class="hover:bg-slate-50/60 transition-colors <?= $isOrderExpress ? 'bg-amber-50/30' : '' ?>">
+              <tr class="hover:bg-slate-100/70 transition-colors <?= $isOrderExpress ? 'bg-amber-50/30' : '' ?>">
                 
                 <!-- Invoice & Date -->
                 <td class="px-5 py-4">
@@ -335,7 +335,7 @@ require_once __DIR__ . '/../partials/header.php';
                   <span class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
                     <i class="fa-solid fa-phone text-[10px]"></i> <?= htmlspecialchars($order['customer_phone']) ?>
                   </span>
-                  <span class="text-[11px] text-slate-400 truncate max-w-[180px] block" title="<?= htmlspecialchars($order['customer_address']) ?>">
+                  <span class="text-xs text-slate-400 truncate max-w-[180px] block" title="<?= htmlspecialchars($order['customer_address']) ?>">
                     <?= htmlspecialchars($order['customer_address']) ?>
                   </span>
                 </td>

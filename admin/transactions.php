@@ -96,25 +96,25 @@ require_once __DIR__ . '/../partials/header.php';
 
   <!-- Summary Cards -->
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+    <div class="bg-slate-100 p-5 rounded-2xl border border-slate-300 shadow-sm">
       <span class="text-slate-500 text-xs font-semibold uppercase tracking-wider block mb-1">Total Transaksi</span>
       <p class="text-2xl sm:text-3xl font-extrabold text-slate-800"><?= $stats['total'] ?> <span class="text-sm font-normal text-slate-500">nota</span></p>
       <p class="text-[11px] text-slate-400 mt-1">Total nilai <?= formatRupiah($stats['gross']) ?></p>
     </div>
 
-    <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm">
-      <span class="text-emerald-700 text-xs font-semibold uppercase tracking-wider block mb-1">Sudah Bayar</span>
-      <p class="text-2xl sm:text-3xl font-extrabold text-emerald-700 tracking-tight"><?= formatRupiah($stats['paid']) ?></p>
-      <p class="text-[11px] text-emerald-600 mt-1">Pembayaran diterima</p>
+    <div class="bg-emerald-100 p-5 rounded-2xl border border-emerald-200 shadow-sm">
+      <span class="text-slate-800 text-xs font-semibold uppercase tracking-wider block mb-1">Sudah Bayar</span>
+      <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"><?= formatRupiah($stats['paid']) ?></p>
+      <p class="text-[11px] text-slate-600 mt-1">Pembayaran diterima</p>
     </div>
 
-    <div class="bg-white p-5 rounded-2xl border border-rose-200 shadow-sm">
-      <span class="text-rose-600 text-xs font-semibold uppercase tracking-wider block mb-1">Belum Bayar</span>
-      <p class="text-2xl sm:text-3xl font-extrabold text-rose-600 tracking-tight"><?= formatRupiah($stats['unpaid']) ?></p>
-      <p class="text-[11px] text-rose-500 mt-1">Piutang pelanggan</p>
+    <div class="bg-rose-100 p-5 rounded-2xl border border-rose-200 shadow-sm">
+      <span class="text-slate-800 text-xs font-semibold uppercase tracking-wider block mb-1">Belum Bayar</span>
+      <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"><?= formatRupiah($stats['unpaid']) ?></p>
+      <p class="text-[11px] text-slate-600 mt-1">Piutang pelanggan</p>
     </div>
 
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+    <div class="bg-slate-100 p-5 rounded-2xl border border-slate-300 shadow-sm">
       <span class="text-slate-500 text-xs font-semibold uppercase tracking-wider block mb-1">Metode Terpakai</span>
       <div class="flex flex-wrap gap-1.5 mt-2">
         <?php foreach ($methodSummary as $ms): ?>
@@ -131,7 +131,7 @@ require_once __DIR__ . '/../partials/header.php';
   </div>
 
   <!-- Filter -->
-  <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+  <div class="bg-slate-100/80 p-4 sm:p-5 rounded-2xl border border-slate-300/80 shadow-sm">
     <form action="<?= url('admin/transactions') ?>" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
       <div class="lg:col-span-5 relative">
         <input
@@ -139,12 +139,12 @@ require_once __DIR__ . '/../partials/header.php';
           name="search"
           value="<?= htmlspecialchars($search) ?>"
           placeholder="Cari invoice, pelanggan, no. HP..."
-          class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+          class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
         >
       </div>
 
       <div class="lg:col-span-3">
-        <select name="payment_method" onchange="this.form.submit()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+        <select name="payment_method" onchange="this.form.submit()" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
           <option value="all" <?= $paymentMethod === 'all' ? 'selected' : '' ?>>Semua Metode Bayar</option>
           <?php foreach ($paymentMethods as $methodKey => $methodMeta): ?>
             <option value="<?= htmlspecialchars($methodKey) ?>" <?= $paymentMethod === $methodKey ? 'selected' : '' ?>>
@@ -155,7 +155,7 @@ require_once __DIR__ . '/../partials/header.php';
       </div>
 
       <div class="lg:col-span-3">
-        <select name="payment_status" onchange="this.form.submit()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+        <select name="payment_status" onchange="this.form.submit()" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
           <option value="all" <?= $paymentStatus === 'all' ? 'selected' : '' ?>>Semua Status Bayar</option>
           <?php foreach ($paymentStatuses as $statusKey => $statusMeta): ?>
             <option value="<?= htmlspecialchars($statusKey) ?>" <?= $paymentStatus === $statusKey ? 'selected' : '' ?>>
@@ -179,9 +179,9 @@ require_once __DIR__ . '/../partials/header.php';
   </div>
 
   <!-- Transaction Table -->
-  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-      <div class="flex items-center gap-2 font-bold text-slate-800">
+  <div class="bg-white rounded-2xl border border-slate-300/80 shadow-sm overflow-hidden">
+    <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+      <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-bold text-slate-800">
         <span>Daftar Transaksi Pembayaran</span>
         <span class="text-xs bg-slate-100 text-slate-600 font-normal px-2 py-0.5 rounded-full"><?= count($transactions) ?> transaksi</span>
       </div>
@@ -195,8 +195,8 @@ require_once __DIR__ . '/../partials/header.php';
       </div>
     <?php else: ?>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-50/80 text-slate-500 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200/70">
+        <table class="w-full text-left text-sm md:text-base">
+          <thead class="bg-slate-100 text-slate-600 font-bold uppercase text-xs tracking-wider border-b border-slate-300">
             <tr>
               <th class="px-5 py-3.5">Invoice & Tanggal</th>
               <th class="px-4 py-3.5">Pelanggan</th>
@@ -207,30 +207,30 @@ require_once __DIR__ . '/../partials/header.php';
               <th class="px-5 py-3.5 text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class="divide-y divide-slate-200">
             <?php foreach ($transactions as $trx): ?>
               <?php
                 $trxMethod = paymentMethodMeta($trx['payment_method']);
                 $trxStatus = paymentStatusMeta($trx['payment_status']);
               ?>
-              <tr class="hover:bg-slate-50/60 transition-colors">
+              <tr class="odd:bg-white even:bg-slate-50/70 hover:bg-slate-100 transition-colors">
                 <td class="px-5 py-4">
                   <a href="<?= url('track/' . $trx['invoice_code']) ?>" target="_blank" class="font-mono font-bold text-blue-600 hover:text-blue-800">
                     <?= htmlspecialchars($trx['invoice_code']) ?>
                   </a>
-                  <span class="text-[11px] text-slate-400 block mt-0.5"><?= formatDateIndo($trx['created_at']) ?></span>
+                  <span class="text-xs text-slate-400 block mt-0.5"><?= formatDateIndo($trx['created_at']) ?></span>
                 </td>
 
                 <td class="px-4 py-4">
                   <span class="font-bold text-slate-800 block"><?= htmlspecialchars($trx['customer_name']) ?></span>
-                  <span class="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                  <span class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
                     <i class="fa-solid fa-phone text-[10px]"></i> <?= htmlspecialchars($trx['customer_phone']) ?>
                   </span>
                 </td>
 
                 <td class="px-4 py-4">
                   <span class="font-semibold text-slate-700 block"><?= htmlspecialchars($trx['service_name']) ?></span>
-                  <div class="flex items-center gap-1.5 mt-1 text-xs text-slate-500">
+                  <div class="flex items-center gap-1.5 mt-1 text-xs sm:text-sm text-slate-500">
                     <span class="font-medium"><?= $trx['weight'] ?> kg</span>
                     <span>•</span>
                     <span><?= (int)$trx['piece_count'] ?> pcs</span>
@@ -244,7 +244,7 @@ require_once __DIR__ . '/../partials/header.php';
 
                 <td class="px-4 py-4">
                   <form action="<?= url('admin/order_action.php?action=update-payment-method&id=' . $trx['order_id'] . '&redirect=transactions') ?>" method="POST" class="flex items-center gap-1.5">
-                    <select name="payment_method" onchange="this.form.submit()" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select name="payment_method" onchange="this.form.submit()" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                       <?php foreach ($paymentMethods as $methodKey => $methodMeta): ?>
                         <option value="<?= htmlspecialchars($methodKey) ?>" <?= $trx['payment_method'] === $methodKey ? 'selected' : '' ?>>
                           <?= htmlspecialchars($methodMeta['short']) ?>
@@ -257,7 +257,7 @@ require_once __DIR__ . '/../partials/header.php';
 
                 <td class="px-4 py-4 text-center">
                   <form action="<?= url('admin/order_action.php?action=toggle-payment&id=' . $trx['order_id'] . '&redirect=transactions') ?>" method="POST">
-                    <button type="submit" class="px-3 py-1 rounded-full text-xs font-semibold transition-all inline-block <?= $trx['payment_status'] === 'Sudah Bayar' ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-rose-100 text-rose-800 hover:bg-rose-200' ?>" title="Klik untuk ubah status pembayaran">
+                    <button type="submit" class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all inline-block <?= $trx['payment_status'] === 'Sudah Bayar' ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-rose-100 text-rose-800 hover:bg-rose-200' ?>" title="Klik untuk ubah status pembayaran">
                       <span><?= htmlspecialchars($trx['payment_status']) ?></span>
                     </button>
                   </form>
@@ -268,11 +268,11 @@ require_once __DIR__ . '/../partials/header.php';
 
                 <td class="px-5 py-4 text-right">
                   <div class="flex items-center justify-end gap-2">
-                    <a href="<?= url('track/' . $trx['invoice_code']) ?>" target="_blank" class="px-2.5 py-1 text-xs text-blue-600 hover:bg-blue-50 rounded-lg transition-colors font-medium" title="Lihat Nota">
+                    <a href="<?= url('track/' . $trx['invoice_code']) ?>" target="_blank" class="px-2.5 py-1 text-xs sm:text-sm text-blue-600 hover:bg-blue-50 rounded-lg transition-colors font-medium" title="Lihat Nota">
                       Lihat
                     </a>
                     <form action="<?= url('admin/order_action.php?action=delete&id=' . $trx['order_id'] . '&redirect=transactions') ?>" method="POST" onsubmit="return confirm('Hapus transaksi <?= $trx['invoice_code'] ?>?')" class="inline">
-                      <button type="submit" class="px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 rounded-lg transition-colors font-medium" title="Hapus">
+                      <button type="submit" class="px-2.5 py-1 text-xs sm:text-sm text-rose-600 hover:bg-rose-50 rounded-lg transition-colors font-medium" title="Hapus">
                         Hapus
                       </button>
                     </form>
